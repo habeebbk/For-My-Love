@@ -23,14 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const particle = document.createElement('div');
         particle.className = 'particle';
         particle.textContent = particleTypes[Math.floor(Math.random() * particleTypes.length)];
-        
+
         const size = Math.random() * 20 + 10 + 'px';
         particle.style.fontSize = size;
         particle.style.left = Math.random() * 100 + 'vw';
-        
+
         const duration = Math.random() * 10 + 10 + 's';
         particle.style.animationDuration = duration;
-        
+
         particlesContainer.appendChild(particle);
 
         setTimeout(() => {
@@ -40,21 +40,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setInterval(createParticle, 500);
 
-    // 3. Heart Trail on Mouse Move
-    document.addEventListener('mousemove', (e) => {
-        if (Math.random() > 0.1) return; // Reduce frequency
+    // 3. Heart Trail on Mouse Move & Touch
+    function createTrailHeart(x, y) {
         const trail = document.createElement('div');
         trail.className = 'trail-heart';
-        trail.textContent = '❤️';
-        trail.style.left = e.pageX + 'px';
-        trail.style.top = e.pageY + 'px';
-        
+        const heartIcons = ['❤️', '💖', '💗', '💓', '✨', '🌸'];
+        trail.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+        trail.style.left = x + 'px';
+        trail.style.top = y + 'px';
+
+        // Random scale for variety
+        const scale = Math.random() * 0.5 + 0.8;
+        trail.style.transform = `translate(-50%, -50%) scale(${scale})`;
+
         document.body.appendChild(trail);
-        
+
         setTimeout(() => {
             trail.remove();
         }, 1000);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.2) return;
+        createTrailHeart(e.pageX, e.pageY);
     });
+
+    document.addEventListener('touchmove', (e) => {
+        if (Math.random() > 0.1) return;
+        createTrailHeart(e.touches[0].pageX, e.touches[0].pageY);
+    }, { passive: true });
+
+    document.addEventListener('touchstart', (e) => {
+        // Create a small burst of hearts on touch
+        for (let i = 0; i < 6; i++) {
+            setTimeout(() => {
+                const offsetX = (Math.random() - 0.5) * 100;
+                const offsetY = (Math.random() - 0.5) * 100;
+                createTrailHeart(e.touches[0].pageX + offsetX, e.touches[0].pageY + offsetY);
+            }, i * 30);
+        }
+    }, { passive: true });
 
     // 4. Fade-in Animations (Intersection Observer)
     const observerOptions = {
@@ -75,18 +100,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let slideIndex = 1;
     showSlides(slideIndex);
 
-    window.changeSlide = function(n) {
+    window.changeSlide = function (n) {
         showSlides(slideIndex += n);
     };
 
     function showSlides(n) {
         let slides = document.getElementsByClassName("slide");
-        if (n > slides.length) {slideIndex = 1}
-        if (n < 1) {slideIndex = slides.length}
+        if (n > slides.length) { slideIndex = 1 }
+        if (n < 1) { slideIndex = slides.length }
         for (let i = 0; i < slides.length; i++) {
             slides[i].style.display = "none";
         }
-        slides[slideIndex-1].style.display = "block";
+        slides[slideIndex - 1].style.display = "block";
     }
 
     // Auto slideshow
@@ -131,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.openGift = function(type) {
+    window.openGift = function (type) {
         const gift = giftMessages[type];
         modalImg.textContent = gift.icon;
         modalText.textContent = gift.text;
@@ -154,14 +179,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const today = new Date();
     const diffTime = Math.abs(today - startDate);
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     const daysEl = document.getElementById('days-count');
     if (daysEl) {
         // Animate counting up
         let count = 0;
         const target = diffDays;
         const speed = 2000 / target; // Adjust duration (2s)
-        
+
         const updateCount = () => {
             if (count < target) {
                 count++;
@@ -171,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 daysEl.textContent = target;
             }
         };
-        
+
         // Start counting when in view
         const countdownObserver = new IntersectionObserver((entries) => {
             if (entries[0].isIntersecting) {
