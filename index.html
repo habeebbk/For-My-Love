@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-container"></div>
+    <div class="heart-trail"></div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="music-toggle" class="music-btn">
+        <span class="music-icon">🎵</span>
+    </button>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="fade-in">To My Beautiful Girl 💕</h1>
+                        <p class="fade-in delay-1">You are my favorite person, my safest place, and my sweetest love.
+                        </p>
+                        <div class="hero-btns fade-in delay-2">
+                            <a href="#letter" class="btn primary-btn">Read My Message 💌</a>
+                            <a href="#memories" class="btn secondary-btn">See Our Memories 📸</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual fade-in">
+                        <div class="floating-heart-container">
+                            <img src="assets/1762676897628.png" alt="My Love" id="hero-img">
+                            <div class="heart-overlay">
+                                <span class="heart-name">My Love</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-elements">
+                <!-- Floating petals and sparkles will be added via JS -->
+            </div>
+        </section>
+
+
+        <!-- Love Letter Section -->
+        <section id="letter" class="letter-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="script-font">A Message Just For You</h2>
+                </div>
+                <div class="letter-paper fade-in">
+                    <div class="letter-content">
+                        <p>My dear love,</p>
+                        <p>From the moment you came into my life, everything became more beautiful. Your smile brightens
+                            my darkest days, your voice feels like home, and your heart is my favorite place to be.</p>
+                        <p>I may not always be perfect, but my love for you will always be real. Today and always — I
+                            choose you. 💞</p>
+                    </div>
+                    <div class="letter-decoration">
+                        <div class="floating-heart">❤️</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why I Love You Section -->
+        <section id="reasons" class="reasons-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="script-font">Why I Love You</h2>
+                </div>
+                <div class="reasons-grid">
+                    <div class="reason-card fade-in">
+                        <div class="card-icon">😊</div>
+                        <h3>Your smile makes my day</h3>
+                    </div>
+                    <div class="reason-card fade-in">
+                        <div class="card-icon">💖</div>
+                        <h3>Your kindness melts my heart</h3>
+                    </div>
+                    <div class="reason-card fade-in">
+                        <div class="card-icon">🏠</div>
+                        <h3>You make everything feel safe</h3>
+                    </div>
+                    <div class="reason-card fade-in">
+                        <div class="card-icon">✨</div>
+                        <h3>You are beautiful inside and out</h3>
+                    </div>
+                    <div class="reason-card fade-in">
+                        <div class="card-icon">☁️</div>
+                        <h3>You make love feel easy</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Memories Section -->
+        <section id="memories" class="memories-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="script-font">Our Memories</h2>
+                </div>
+                <div class="slideshow-container">
+                    <div class="slide fade">
+                        <img src="assets/IMG_2020_exported_4700.jpg" alt="Memory 1">
+                        <div class="slide-caption">Every moment with you is precious</div>
+                    </div>
+                    <div class="slide fade">
+                        <img src="assets/IMG-20260130-WA0025.jpg" alt="Memory 2">
+                        <div class="slide-caption">My favorite memories are with you</div>
+                    </div>
+                    <div class="slide fade">
+                        <img src="assets/1762676897628.png" alt="Memory 3">
+                        <div class="slide-caption">Building a future together</div>
+                    </div>
+                    <div class="prev" onclick="changeSlide(-1)">&#10094;</div>
+                    <div class="next" onclick="changeSlide(1)">&#10095;</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heart Beat Section -->
+        <section id="heartbeat" class="heartbeat-section">
+            <div class="container">
+                <div class="heart-wrapper">
+                    <div class="beating-heart" id="main-heart">❤️</div>
+                    <h2 class="heart-text">My heart beats for you.</h2>
+                    <div id="hidden-message" class="hidden-message">I love you more than words can say 💗</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Section -->
+        <section id="gifts" class="gifts-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2 class="script-font">Virtual Gifts for You</h2>
+                </div>
+                <div class="gifts-grid">
+                    <div class="gift-item fade-in" onclick="openGift('rose')">
+                        <div class="gift-icon">🌹</div>
+                        <p>Rose Bouquet</p>
+                    </div>
+                    <div class="gift-item fade-in" onclick="openGift('teddy')">
+                        <div class="gift-icon">🧸</div>
+                        <p>Teddy Bear</p>
+                    </div>
+                    <div class="gift-item fade-in" onclick="openGift('necklace')">
+                        <div class="gift-icon">💎</div>
+                        <p>Necklace</p>
+                    </div>
+                    <div class="gift-item fade-in" onclick="openGift('letter')">
+                        <div class="gift-icon">💌</div>
+                        <p>Love Letter</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section id="countdown" class="countdown-section">
+            <div class="container">
+                <div class="countdown-card fade-in">
+                    <h2 class="script-font">Days since I fell in love with you:</h2>
+                    <div class="days-count" id="days-count">245</div>
+                    <p class="script-font">...and a lifetime more to go 💞</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message Section -->
+        <section id="final" class="final-section">
+            <div class="container">
+                <h2 class="fade-in">No matter where life takes us, my heart will always find its way back to you.</h2>
+                <h1 class="script-font fade-in">Happy Valentine's Day, my love 💕</h1>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn primary-btn fade-in">Replay
+                    the Website 🔁</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Made with love… only for you 💗</p>
+            <div class="social-links">
+                <!-- Placeholder icons -->
+                <span>Instagram</span> | <span>WhatsApp</span> | <span>Pinterest</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="gift-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-image" class="modal-image"></div>
+            <p id="modal-text"></p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
